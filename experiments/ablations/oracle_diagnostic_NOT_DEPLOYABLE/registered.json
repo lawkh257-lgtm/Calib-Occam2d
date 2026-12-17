@@ -1,0 +1,76 @@
+{
+  "purpose": "TRUTH-ASSISTED DIAGNOSTIC ONLY, NOT DEPLOYABLE; not a mathematical upper bound",
+  "variants": [
+    "normal",
+    "uniform",
+    "oracle_rank",
+    "reverse_rank",
+    "oracle_binary",
+    "oracle_soft_ring"
+  ],
+  "checkpoints": [
+    {
+      "arm": "no_location_supervision",
+      "kind": "last.pt",
+      "epoch": 24,
+      "path": "D:\\Occam\\runs_revision_v14\\location_attention_v1\\no_location_supervision\\checkpoint_versions\\last_epoch24_71b53725f16245a98001ed6a15e1a7c6.pt",
+      "sha256": "c81385fdbc189cbe127d5dc515bc037430ed539552ceddb03e84a5b75ff8e7f0"
+    },
+    {
+      "arm": "no_location_supervision",
+      "kind": "candidate.pt",
+      "epoch": 22,
+      "path": "D:\\Occam\\runs_revision_v14\\location_attention_v1\\no_location_supervision\\checkpoint_versions\\candidate_epoch22_713e0353dd804063a65361ddd038fe83.pt",
+      "sha256": "e3bf3f26fdfedda30d510efffd950e525ced9e5940dd8b00ece9b0b90319674c"
+    },
+    {
+      "arm": "supervised_location",
+      "kind": "last.pt",
+      "epoch": 24,
+      "path": "D:\\Occam\\runs_revision_v14\\location_attention_v1\\supervised_location\\checkpoint_versions\\last_epoch24_ffc8fb2b19db4b108b2b2c873ae21bf6.pt",
+      "sha256": "92e43b29f55dddd0f419670f5ff43d627cc2394e6a7186bf3904e21d77180ce4"
+    },
+    {
+      "arm": "supervised_location",
+      "kind": "candidate.pt",
+      "epoch": 18,
+      "path": "D:\\Occam\\runs_revision_v14\\location_attention_v1\\supervised_location\\checkpoint_versions\\candidate_epoch18_65dcba1052e54ab6b7867e5a6d8ceccc.pt",
+      "sha256": "39f0dc6077fe4c458266ef23b2be12e35125f272b319f3641d913dc00b2a3cca"
+    }
+  ],
+  "primary": "fixed24; candidates secondary",
+  "oracle_rank": "Within native valid ROI, preserve full logit multiset, order by true support then one-cell ring; retain original within-tier ranking. Zero-change maps unchanged.",
+  "reverse_rank": "Same multiset but inverse support priority, a negative control",
+  "oracle_binary": "ROI attention=1 on true support, 0 elsewhere, implemented with epsilon1e-6",
+  "oracle_soft_ring": "True support=1, one-cell ring=.25, background=0; matches auxiliary target",
+  "outside_roi": "Oracle interventions preserve original logits outside valid ROI",
+  "uniform": "Preserve whole-map average probability, as in previous position ablation",
+  "truth_use": "support/ring only in oracle hook; no truth sign/amplitude passed to amplitude head",
+  "fixed_curves": {
+    "true_support_min_abs": 0.03,
+    "prediction_thresholds": [
+      0.005,
+      0.01,
+      0.02,
+      0.03,
+      0.05,
+      0.1
+    ]
+  },
+  "manifest_sha256": "a09da6cc5e23756f0001184e9bdbafb30a76af1c835dccd914a8027965d08f8b",
+  "cache_sha256": "d7d3b73878453686153a0469db583435f3da5a2eabfc1048a63e8e423178de4c",
+  "registration_sha256": "fd8e63f1ff2d9004ac14d280f3c0369e9eb4128524bb4b7e98559c85b975db41",
+  "source_sha256": {
+    "audit_location_attention_oracle.py": "ffde30c7765bf8097d702fb5323073ed57431e7af1b95e1dc1b75e9c70813375",
+    "audit_location_attention_position.py": "a5469694d00cf788170a38bbd989a889519f02ce464792e407da402f2098c51e"
+  },
+  "training": false,
+  "test_payloads_loaded": false,
+  "split": "val only",
+  "device": "cuda",
+  "limitations": [
+    "Frozen amplitude head was not trained on oracle masks; negative oracle results can reflect distribution shift and do not prove that improved localization is useless.",
+    "Ungated path and base prediction remain; zeroing attention does not zero final prediction.",
+    "Repeatedly used development validation, single seed; no checkpoint promotion or formal method ranking."
+  ]
+}

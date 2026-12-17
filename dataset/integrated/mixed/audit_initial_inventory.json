@@ -1,0 +1,54 @@
+{
+  "status": "complete",
+  "pairs": 1523,
+  "independent_groups": 1522,
+  "split_samples": {
+    "train": 1058,
+    "val": 234,
+    "test_id": 219,
+    "test_ood": 12
+  },
+  "split_groups": {
+    "train": 1057,
+    "val": 234,
+    "test_id": 219,
+    "test_ood": 12
+  },
+  "family_samples": {
+    "legacy_single_body": 657,
+    "revision_multiscene": 866
+  },
+  "family_by_split": {
+    "legacy_single_body / train": 460,
+    "legacy_single_body / val": 99,
+    "legacy_single_body / test_id": 98,
+    "revision_multiscene / test_id": 121,
+    "revision_multiscene / val": 135,
+    "revision_multiscene / train": 598,
+    "revision_multiscene / test_ood": 12
+  },
+  "excluded_count": 9,
+  "exclusion_reasons": {
+    "new_pair_rms_not_qualified": 9
+  },
+  "duplicate_count": 0,
+  "group_leaks": 0,
+  "faulted_groups_in_development": 0,
+  "legacy_native_rms_unmet_pairs": 57,
+  "known_new_rms_qualified_pairs": 866,
+  "coordinate_recovery_count": 657,
+  "stats": {
+    "input_mean": 2.154730664678173,
+    "input_std": 0.28782194516260484,
+    "delta_scale": 0.09759128401784263,
+    "target_offset": 0.0
+  },
+  "source_files_untouched": true,
+  "network_training_started": false,
+  "notes": [
+    "Group counts, not pixel counts, govern the 70/15/15 ID split; reserved OOD is additional.",
+    "Legacy input maps retain their historic post-inversion noise. Legacy native RMS is not a replay of those noisy maps.",
+    "This retrospectively frozen benchmark is for NEW from-scratch models, not an unseen test for old checkpoints.",
+    "Legacy native replay needs its explicit adapter; core neural training is compatible immediately."
+  ]
+}

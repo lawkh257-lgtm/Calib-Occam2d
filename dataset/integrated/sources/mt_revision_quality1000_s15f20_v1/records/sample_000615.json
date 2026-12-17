@@ -1,0 +1,265 @@
+{
+  "descriptor": {
+    "sample_id": 615,
+    "group_id": "train_00615",
+    "split": "train",
+    "scene_seed": 2040743996,
+    "monitor": 0,
+    "replica": 0,
+    "background": "lateral",
+    "layout": "multi_dynamic",
+    "depth_regime": "deep",
+    "size_regime": "compact",
+    "mechanism": "mixed",
+    "strength": "strong",
+    "observation": "station_shift",
+    "zero_control_type": "not_zero",
+    "observation_seed": 452509437,
+    "difficulty_target": "medium",
+    "ood_axis": "none",
+    "candidate_index": 1,
+    "difficulty": "medium",
+    "screening_report": "screening/train_00615/candidate_001.json",
+    "baseline_core_sha256": "8fd4fdc2179ae7d72be010540e6177cad21827db8aa42ed6641b9e0041c23fc1",
+    "scene_file": "screening/train_00615/candidate_001.npz",
+    "scene_sha256": "e91fba40fd1e576e135f6de4c431f67d63c76632daa9c41885047786fe42c765"
+  },
+  "signature": "9b85c2032935d1dbcae361f2680da28f3b6d96962a532da534d6a7fcf1a8b610",
+  "native_sources": {
+    "t1": {
+      "forward": "native/train_00615/forward/7c5b34700ffabaee28805757fe57523c",
+      "inverse": "native/train_00615/inverse/ffa217436e6ca7a431ce48dc7dbdee22",
+      "selected_iter": "native/train_00615/inverse/ffa217436e6ca7a431ce48dc7dbdee22/stage_020/attempts/001/solve05.iter"
+    },
+    "t2": {
+      "forward": "native/train_00615/forward/37a4cc0904f69f9447ddd46957817d25",
+      "inverse": "native/train_00615/inverse/00502a42add7b082577aca97c40962b2",
+      "selected_iter": "native/train_00615/inverse/00502a42add7b082577aca97c40962b2/stage_020/attempts/001/solve04.iter"
+    }
+  },
+  "noise": {
+    "1": {
+      "rho_noise_std_log10": 0.015,
+      "phase_noise_std_deg": 0.7,
+      "site_bias_log10rho": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seed": 2881768740,
+      "model": "Gaussian log10 apparent resistivity / degree phase; sitewise rho bias"
+    },
+    "2": {
+      "rho_noise_std_log10": 0.015,
+      "phase_noise_std_deg": 0.7,
+      "site_bias_log10rho": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seed": 1409950552,
+      "model": "Gaussian log10 apparent resistivity / degree phase; sitewise rho bias"
+    }
+  },
+  "fits": {
+    "1": {
+      "key": "ffa217436e6ca7a431ce48dc7dbdee22",
+      "selected_iter": "stage_020/attempts/001/solve05.iter",
+      "selection_policy": "minimum native RMS across same-epoch continuation stages",
+      "iteration": 5,
+      "last_iteration": 5,
+      "reported_rms": 1.048981,
+      "replay": {
+        "weighted_rms": 1.0490262221428952,
+        "weighted_mae": 0.7954786361832492,
+        "n_data": 1200,
+        "rho_weighted_rms": 1.058412030474241,
+        "phase_weighted_rms": 1.0395556758703133
+      },
+      "target_rms": 1.05,
+      "solver_target_rms": 1.0490000000000002,
+      "target_reached": true,
+      "stop_reason": "target_reached_and_replayed",
+      "phase": "fast",
+      "stages": [
+        {
+          "limit": 20,
+          "start_iteration": 0,
+          "continued_from": null,
+          "end_iteration": 5,
+          "seconds": 300.57223429999794,
+          "best_reported_rms": 1.048981,
+          "iterate_files": [
+            "stage_020/attempts/001/solve00.iter",
+            "stage_020/attempts/001/solve01.iter",
+            "stage_020/attempts/001/solve02.iter",
+            "stage_020/attempts/001/solve03.iter",
+            "stage_020/attempts/001/solve04.iter",
+            "stage_020/attempts/001/solve05.iter"
+          ],
+          "attempt_directory": "stage_020/attempts/001",
+          "artifacts": {
+            "stage_020/attempts/001/restart.iter": "641d8f7b4bc470ba48da34b2d677cb03c133de95ea2ff97db585c5c25cc83199",
+            "stage_020/attempts/001/both.dat": "48425fa6311ec984120b36d9723fb7ca2f1d0ebbe2a7a2add18bedb3dec08fc2",
+            "stage_020/attempts/001/occam.mesh": "e5ecbd8239b1f303138163a4b401f8d7d81554a2b4b611c880d7afc3d515cb82",
+            "stage_020/attempts/001/occam.model": "afcb67a0b81939b54428fadd30fc853da1df0a40846d72b4ae33f2c98cb97ff4",
+            "stage_020/attempts/001/solve00.iter": "f9b289744f2063dbac48b54a7afd11f9fddf11a9ab7a9a4174012b129171eb85",
+            "stage_020/attempts/001/solve01.iter": "128596b3eb24ec1e34ee2c1bbe35d59befff6745ae8c2ab91c8aeb578d2177f8",
+            "stage_020/attempts/001/solve02.iter": "67b2b79fdff91211eb7cb70d2c36e32206e8ba41eb5b77705167ef96167f0435",
+            "stage_020/attempts/001/solve03.iter": "87a6e7e9c8fbc5b82323f7953649f57cc9fa54eaf644941487a3d88778b03610",
+            "stage_020/attempts/001/solve04.iter": "09cf5ea432faa1de6a95932020420ae851999759a5198cd2af1af903d7bc70b6",
+            "stage_020/attempts/001/solve05.iter": "efc031f7840e93edf82895c8783d328eaac408712f0541932ef483758eb5611a"
+          }
+        }
+      ],
+      "seconds": 300.57223429999794,
+      "session_wall_seconds": 304.28565470000103,
+      "matrix_bottom_rows": "physical overlap projection; use native parameters for exact replay",
+      "iter_sha256": "efc031f7840e93edf82895c8783d328eaac408712f0541932ef483758eb5611a",
+      "artifacts": {
+        "stage_020/attempts/001/restart.iter": "641d8f7b4bc470ba48da34b2d677cb03c133de95ea2ff97db585c5c25cc83199",
+        "stage_020/attempts/001/both.dat": "48425fa6311ec984120b36d9723fb7ca2f1d0ebbe2a7a2add18bedb3dec08fc2",
+        "stage_020/attempts/001/occam.mesh": "e5ecbd8239b1f303138163a4b401f8d7d81554a2b4b611c880d7afc3d515cb82",
+        "stage_020/attempts/001/occam.model": "afcb67a0b81939b54428fadd30fc853da1df0a40846d72b4ae33f2c98cb97ff4",
+        "stage_020/attempts/001/solve00.iter": "f9b289744f2063dbac48b54a7afd11f9fddf11a9ab7a9a4174012b129171eb85",
+        "stage_020/attempts/001/solve01.iter": "128596b3eb24ec1e34ee2c1bbe35d59befff6745ae8c2ab91c8aeb578d2177f8",
+        "stage_020/attempts/001/solve02.iter": "67b2b79fdff91211eb7cb70d2c36e32206e8ba41eb5b77705167ef96167f0435",
+        "stage_020/attempts/001/solve03.iter": "87a6e7e9c8fbc5b82323f7953649f57cc9fa54eaf644941487a3d88778b03610",
+        "stage_020/attempts/001/solve04.iter": "09cf5ea432faa1de6a95932020420ae851999759a5198cd2af1af903d7bc70b6",
+        "stage_020/attempts/001/solve05.iter": "efc031f7840e93edf82895c8783d328eaac408712f0541932ef483758eb5611a"
+      }
+    },
+    "2": {
+      "key": "00502a42add7b082577aca97c40962b2",
+      "selected_iter": "stage_020/attempts/001/solve04.iter",
+      "selection_policy": "minimum native RMS across same-epoch continuation stages",
+      "iteration": 4,
+      "last_iteration": 5,
+      "reported_rms": 1.048861,
+      "replay": {
+        "weighted_rms": 1.048802362473848,
+        "weighted_mae": 0.7940655515952066,
+        "n_data": 1200,
+        "rho_weighted_rms": 1.0853180465538024,
+        "phase_weighted_rms": 1.0109686092486194
+      },
+      "target_rms": 1.05,
+      "solver_target_rms": 1.0490000000000002,
+      "target_reached": true,
+      "stop_reason": "target_reached_and_replayed",
+      "phase": "fast",
+      "stages": [
+        {
+          "limit": 20,
+          "start_iteration": 0,
+          "continued_from": null,
+          "end_iteration": 5,
+          "seconds": 332.11051210000005,
+          "best_reported_rms": 1.048861,
+          "iterate_files": [
+            "stage_020/attempts/001/solve00.iter",
+            "stage_020/attempts/001/solve01.iter",
+            "stage_020/attempts/001/solve02.iter",
+            "stage_020/attempts/001/solve03.iter",
+            "stage_020/attempts/001/solve04.iter",
+            "stage_020/attempts/001/solve05.iter"
+          ],
+          "attempt_directory": "stage_020/attempts/001",
+          "artifacts": {
+            "stage_020/attempts/001/restart.iter": "a13e77e8dccaefc47df19d23537e3156af24288ad4135d96d703338d1e7dd651",
+            "stage_020/attempts/001/both.dat": "889bd4ed779f5e98a1d9b6fe16bdb9e22c06f589adca46fb17d61f29c1db3761",
+            "stage_020/attempts/001/occam.mesh": "e5ecbd8239b1f303138163a4b401f8d7d81554a2b4b611c880d7afc3d515cb82",
+            "stage_020/attempts/001/occam.model": "afcb67a0b81939b54428fadd30fc853da1df0a40846d72b4ae33f2c98cb97ff4",
+            "stage_020/attempts/001/solve00.iter": "f9b289744f2063dbac48b54a7afd11f9fddf11a9ab7a9a4174012b129171eb85",
+            "stage_020/attempts/001/solve01.iter": "5f9db07087cb89c8359209376f2ff2a482ba8a1a02a1e68b4747faa7fbd38918",
+            "stage_020/attempts/001/solve02.iter": "cc4656273c032f802b57f773dda72a940325770c19e739a2b1c85d746a5b5120",
+            "stage_020/attempts/001/solve03.iter": "debab3bf27e7601104d5088310d7a3959991db55cb1060de8b579039385b9e52",
+            "stage_020/attempts/001/solve04.iter": "1364a0eee146a5288aa8db4f0d8906bd6d159346958cedbe7f6f264751a1e78c",
+            "stage_020/attempts/001/solve05.iter": "d8a64a7d9cb10d6367d17316f43cdc387a31feac2bed6505501fc7a60b6056ce"
+          }
+        }
+      ],
+      "seconds": 332.11051210000005,
+      "session_wall_seconds": 335.8855250000015,
+      "matrix_bottom_rows": "physical overlap projection; use native parameters for exact replay",
+      "iter_sha256": "1364a0eee146a5288aa8db4f0d8906bd6d159346958cedbe7f6f264751a1e78c",
+      "artifacts": {
+        "stage_020/attempts/001/restart.iter": "a13e77e8dccaefc47df19d23537e3156af24288ad4135d96d703338d1e7dd651",
+        "stage_020/attempts/001/both.dat": "889bd4ed779f5e98a1d9b6fe16bdb9e22c06f589adca46fb17d61f29c1db3761",
+        "stage_020/attempts/001/occam.mesh": "e5ecbd8239b1f303138163a4b401f8d7d81554a2b4b611c880d7afc3d515cb82",
+        "stage_020/attempts/001/occam.model": "afcb67a0b81939b54428fadd30fc853da1df0a40846d72b4ae33f2c98cb97ff4",
+        "stage_020/attempts/001/solve00.iter": "f9b289744f2063dbac48b54a7afd11f9fddf11a9ab7a9a4174012b129171eb85",
+        "stage_020/attempts/001/solve01.iter": "5f9db07087cb89c8359209376f2ff2a482ba8a1a02a1e68b4747faa7fbd38918",
+        "stage_020/attempts/001/solve02.iter": "cc4656273c032f802b57f773dda72a940325770c19e739a2b1c85d746a5b5120",
+        "stage_020/attempts/001/solve03.iter": "debab3bf27e7601104d5088310d7a3959991db55cb1060de8b579039385b9e52",
+        "stage_020/attempts/001/solve04.iter": "1364a0eee146a5288aa8db4f0d8906bd6d159346958cedbe7f6f264751a1e78c",
+        "stage_020/attempts/001/solve05.iter": "d8a64a7d9cb10d6367d17316f43cdc387a31feac2bed6505501fc7a60b6056ce"
+      }
+    }
+  },
+  "change": {
+    "support_pixels": 72,
+    "support_area_m2": 18000000.0,
+    "support_area_fraction": 0.06896551724137931,
+    "area_domain": "core depth within baseline survey footprint; excludes padding",
+    "whole_map_abs_p95": 0.027598166465758835,
+    "support_abs_p95": 0.2728458881378174,
+    "support_abs_mean": 0.1482637176911036,
+    "positive_pixels": 30,
+    "negative_pixels": 42,
+    "max_abs": 0.3922703266143799
+  },
+  "change_response_at_common_monitor_geometry": {
+    "weighted_rms": 0.08565200968161814,
+    "weighted_mae": 0.05328715455126257,
+    "n_data": 1200,
+    "rho_weighted_rms": 0.09782165425746317,
+    "phase_weighted_rms": 0.07143848740933247,
+    "max_normalized_change": 0.38919157236507806,
+    "p95_normalized_change": 0.19625748711832444,
+    "fraction_above_unit_error": 0.0,
+    "normalized_change_l2": 2.9670726507788796,
+    "meaning": "response change relative to sqrt(2)*epoch2 error; not a formal resolution estimate"
+  },
+  "common_geometry_baseline_forward": "native/train_00615/forward/e184a93b9d787d1551636fb088666e9a",
+  "flags": [
+    "clean_change_below_unit_error_scale"
+  ],
+  "accepted": true,
+  "explicit_reference_metrics": {
+    "mse_all": 0.0017913120100274682,
+    "definition": "unweighted core-cell means; weak excludes zero/background pixels",
+    "mse_background": 0.000329081725794822,
+    "mae_background": 0.014506264589726925,
+    "mse_weak_change": 0.00307202385738492,
+    "mae_weak_change": 0.04870785400271416,
+    "mse_changed": 0.026324281468987465,
+    "mae_changed": 0.14175009727478027
+  },
+  "acceptance_reason": "valid files, finite native parameters and complete response; no truth-resemblance filter",
+  "sample_sha256": "5ed9031e23f092f3e6161f0d0cddfcacc604d1dfc04382b6cc1cb8cf1d2f63b6"
+}

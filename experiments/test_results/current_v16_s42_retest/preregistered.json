@@ -1,0 +1,41 @@
+{
+  "version": "frozen_leakage_test_v1.1",
+  "mode": "legacy-retest",
+  "group_validation": "mixed f4 shape-tagged baseline/pair hashes plus alias components; native f8 digest otherwise",
+  "freeze": "D:\\Occam\\review_freeze\\frozen_leakage_s42_fixed24_20261129_v1",
+  "weight_sha256": "f23972f9b4cbebcaf75cad08bbceb315956d1c46d01e5661a8b067039fc1636d",
+  "script_sha256": "428f51b131d33189d2896d2edf4180f3200d8bb64f727d4bb92b68a8f2600dc4",
+  "manifest": "D:\\Occam\\review_freeze\\frozen_leakage_s42_fixed24_20261129_v1\\manifest.json",
+  "manifest_sha256": "a09da6cc5e23756f0001184e9bdbafb30a76af1c835dccd914a8027965d08f8b",
+  "methods": [
+    "frozen_v16_fixed24",
+    "location_epoch18",
+    "original_calib",
+    "explicit_raw"
+  ],
+  "seed": 42,
+  "counts": {
+    "test_id": 211,
+    "test_ood": 12
+  },
+  "device": "cuda",
+  "torch": "2.10.0+cu130",
+  "numpy": "2.4.2",
+  "primary_metric": "Native ROI MSE, equal case means within geology then equal geology means",
+  "foreground_epsilon": 1e-06,
+  "weak_case": "ROI truth peak in (1e-6, 0.1)",
+  "detection": "abs(truth)>=0.03, abs(pred)>=0.03 and matching sign",
+  "ssim": {
+    "range": 2.4,
+    "window": 7
+  },
+  "test_arrays_loaded_at_registration": false,
+  "training_or_tuning": false,
+  "all_samples_retained": true,
+  "limitations": [
+    "One seed only; no new model selection from these results.",
+    "Legacy test results influenced later development; legacy-retest is retrospective, not fresh confirmation.",
+    "Group/hash disjointness cannot certify that new samples have never been manually inspected.",
+    "Map evaluation does not replace physical inversion baselines or forward replay."
+  ]
+}

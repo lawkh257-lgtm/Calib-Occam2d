@@ -1,0 +1,84 @@
+{
+  "version": "frozen_leakage_s42_fixed24",
+  "frozen_on": "2026-11-29",
+  "seed": 42,
+  "weight": "model_fixed24.pt",
+  "weight_sha256": "f23972f9b4cbebcaf75cad08bbceb315956d1c46d01e5661a8b067039fc1636d",
+  "selected_epoch": 24,
+  "selection": "User explicitly froze v16 fixed24 for its background/continuous-estimation tradeoff; not best23 or v17",
+  "status": "frozen_research_candidate_with_declared_tradeoff",
+  "original_joint_gate_passed": false,
+  "gate": {
+    "passed": false,
+    "checks": {
+      "weak_background_down10pct": true,
+      "zero_mse_down10pct": true,
+      "weak_foreground_nonworse": true,
+      "weak_fixed03_recall_nonworse": false,
+      "balanced_task_nonworse": true,
+      "all_mse_within2pct": true,
+      "new_strong_mse_within2pct": true,
+      "legacy_strong_mse_within2pct": true,
+      "weak_background_majority": true,
+      "zero_background_majority": true
+    },
+    "paired_group_wins": {
+      "weak": {
+        "wins": 41,
+        "groups": 41
+      },
+      "zero": {
+        "wins": 26,
+        "groups": 26
+      }
+    }
+  },
+  "validation_stats": {
+    "all_mse": 0.003522985702282521,
+    "all_mae": 0.012768382268906054,
+    "all_foreground_mse": 0.030023144968962603,
+    "all_background_mse": 0.0009555056182213345,
+    "all_recall": 0.39689558334549,
+    "all_false_rate": 0.017143660876382555,
+    "all_task": 0.24931364653231058,
+    "zero_mse": 2.7053091828522522e-05,
+    "zero_mae": 0.0017395276047934133,
+    "zero_foreground_mse": null,
+    "zero_background_mse": 2.7053091828522522e-05,
+    "zero_recall": null,
+    "zero_false_rate": 0.005935013204669723,
+    "zero_task": 0.01887126820488797,
+    "weak_mse": 7.41542875646967e-05,
+    "weak_mae": 0.0026631894047235752,
+    "weak_foreground_mse": 0.0008870128257535171,
+    "weak_background_mse": 2.9675825398031776e-05,
+    "weak_recall": 0.07858427100140473,
+    "weak_false_rate": 0.007008037495812992,
+    "weak_task": 0.30379482358694077,
+    "new_strong_mse": 0.0024915214775426326,
+    "new_strong_mae": 0.012305657072882989,
+    "new_strong_foreground_mse": 0.023292976236381734,
+    "new_strong_background_mse": 0.0011905096023339635,
+    "new_strong_recall": 0.12530118209200308,
+    "new_strong_false_rate": 0.019132199212703305,
+    "new_strong_task": 0.38795105356942206,
+    "legacy_strong_mse": 0.0068833846262552675,
+    "legacy_strong_mae": 0.02090758718032804,
+    "legacy_strong_foreground_mse": 0.04838128820993006,
+    "legacy_strong_background_mse": 0.0014679335768025541,
+    "legacy_strong_recall": 0.7046672204923299,
+    "legacy_strong_false_rate": 0.02349660300080561,
+    "legacy_strong_task": 0.1863184231850836,
+    "selection_score": 0.22423389213658362
+  },
+  "manifest_sha256": "a09da6cc5e23756f0001184e9bdbafb30a76af1c835dccd914a8027965d08f8b",
+  "inference": "parent_calib_s42.pt produces seven observed channels; model_fixed24.pt includes frozen location base and leakage head",
+  "data_payloads_included": false,
+  "test_evaluation_for_this_model": false,
+  "limitations": [
+    "Single seed, heavily reused development validation.",
+    "Fixed03 recall drops0.4746 percentage points vs source18.",
+    "Not claimed to pass the pre-existing no-recall-loss gate; no retrospective threshold changes.",
+    "Existing 211ID/12OOD evaluations concern earlier models, not this frozen weight."
+  ]
+}

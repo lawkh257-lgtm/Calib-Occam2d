@@ -1,0 +1,107 @@
+{
+  "config": {
+    "schema_version": "mt_revision_quality_v1",
+    "preset": "smoke",
+    "seed": 20261121,
+    "groups": {
+      "train": 1,
+      "val": 0,
+      "test_id": 0,
+      "test_ood": 0
+    },
+    "monitors": 1,
+    "replicas": 1,
+    "observation_suite": "standard",
+    "grid": {
+      "layers": 31,
+      "width": 64,
+      "bottom": 11,
+      "spacing_m": 250.0
+    },
+    "occam_exe": "D:\\Occam\\Occam2d.exe",
+    "iterations": 80,
+    "target_rms": 1.05,
+    "timeout_seconds": 120.0,
+    "num_sites": 15,
+    "num_frequencies": 20,
+    "max_frequency_hz": 30.0,
+    "min_frequency_hz": 0.003,
+    "initial_logrho": 2.0,
+    "model_min_logrho": 1.0,
+    "model_max_logrho": 4.0,
+    "rho_error_floor": 0.02,
+    "phase_error_floor_deg": 1.0,
+    "obs_logrho_std": 0.015,
+    "obs_phase_std_deg": 0.7,
+    "obs_static_shift_std": 0.025,
+    "ood_noise_multiplier": 2.0,
+    "inversion_noise_std": 0.0,
+    "solver_sha256": "55e23ab8eb98e84c7e5597b982afac05ebed6b472074563f198fd8584fac6f4b",
+    "runtime": {
+      "python": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+      "numpy": "2.4.2"
+    },
+    "source_sha256": {
+      "generate_revision_dataset.py": "76c870aefe86ba6b1350b4f088d7cb76fe258a7cf2de1a49f29c839e7c6a9b48",
+      "mt_revision_scenes.py": "29dea54ea22b05d563311128dfc2f31ed91ae7dde57d1ce6577044f0edfa22d8",
+      "mt_revision_native.py": "df5a0a4c3dea52faa5dd9fc460eb1559376d3592c8b19ab24642059036d3eb9f",
+      "timelapse_core_v3.py": "88078c1dca0d0517cad4edb781b2e03ee839211ef216743a4b9b64d06a110272",
+      "replay_revision_sample.py": "e00b852904c126656d5330c72ebb6cef654a9f5479adb2d67d0ab04d22350cb5",
+      "generate_revision_fast.py": "e04c997b3a03e74f0131b0a49d217f488101e06b73c94b5f29b7d8b1e481e46a",
+      "mt_revision_fast.py": "2a0df54bd839bd6c93b5414b3899770d714522a3578d27ab8809a4a82683487a",
+      "generate_revision_quality.py": "065f95ef2ee8b40409e835a35293d01479efef5c9157503bebb4ad6e00236c2e",
+      "mt_revision_quality.py": "8d8db8a936eb3141f39ac300d346fadc070d49482bd8ab5a11316a1819bf3c72"
+    },
+    "engine": "staged_revision_v1",
+    "entrypoint": "generate_revision_quality.py",
+    "fast_options": {
+      "stages": [
+        20,
+        40,
+        80
+      ],
+      "plateau_window": 4,
+      "plateau_relative_gain": 0.001,
+      "plateau_patience": 3,
+      "target_margin": 0.001,
+      "worker_inner_threads": 1,
+      "continuation": "same epoch; retain native optimizer state"
+    },
+    "quality_sampling": {
+      "version": 1,
+      "quotas": {
+        "zero": 0.2,
+        "clear": 0.32,
+        "medium": 0.32,
+        "hard": 0.16
+      },
+      "max_candidates": 12,
+      "null_replicates": 32,
+      "medium_ratio": 1.0,
+      "clear_ratio": 3.0,
+      "min_support_cells": 8,
+      "score": "known-change covariance-whitened matched direction / max(empirical absolute null q95, 1.959964)",
+      "scope": "conditional clean-response detectability proxy at common monitor geometry; NOT spatial resolution or actual-pair detection power",
+      "covariance": "two-epoch independent random/floor diagonal plus station-shared rho bias; both TE/TM",
+      "candidate_prior": "same depth/size/amplitude proposal grid for every target tier; selection distributions are audited",
+      "strength_bands": {
+        "weak": [
+          0.015,
+          0.06
+        ],
+        "moderate": [
+          0.06,
+          0.18
+        ],
+        "strong": [
+          0.18,
+          0.45
+        ]
+      }
+    },
+    "ood_definition": "structure-only: faulted+seen noise; acquisition-only: seen geology+strong combined errors; both: faulted+strong combined errors",
+    "qc_policy": "fixed response quotas before inversion; retain unmet RMS; never truth-similarity/neural-performance select",
+    "frequency_status": "15-site/20-frequency broad-band default; retained sensitivity proxies reported by stratum"
+  },
+  "signature": "eaca7ce145912687c60800032e2079846f408780df926491832c581d86ffdbc1"
+}

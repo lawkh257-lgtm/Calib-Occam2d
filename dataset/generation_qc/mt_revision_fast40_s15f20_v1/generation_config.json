@@ -1,0 +1,74 @@
+{
+  "config": {
+    "schema_version": "mt_revision_v1",
+    "preset": "pilot",
+    "seed": 20261121,
+    "groups": {
+      "train": 25,
+      "val": 5,
+      "test_id": 5,
+      "test_ood": 5
+    },
+    "monitors": 1,
+    "replicas": 1,
+    "observation_suite": "standard",
+    "grid": {
+      "layers": 31,
+      "width": 64,
+      "bottom": 11,
+      "spacing_m": 250.0
+    },
+    "occam_exe": "D:\\Occam\\Occam2d.exe",
+    "iterations": 80,
+    "target_rms": 1.05,
+    "timeout_seconds": 14400.0,
+    "num_sites": 15,
+    "num_frequencies": 20,
+    "max_frequency_hz": 30.0,
+    "min_frequency_hz": 0.003,
+    "initial_logrho": 2.0,
+    "model_min_logrho": 1.0,
+    "model_max_logrho": 4.0,
+    "rho_error_floor": 0.02,
+    "phase_error_floor_deg": 1.0,
+    "obs_logrho_std": 0.015,
+    "obs_phase_std_deg": 0.7,
+    "obs_static_shift_std": 0.025,
+    "ood_noise_multiplier": 2.0,
+    "inversion_noise_std": 0.0,
+    "solver_sha256": "55e23ab8eb98e84c7e5597b982afac05ebed6b472074563f198fd8584fac6f4b",
+    "runtime": {
+      "python": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+      "numpy": "2.4.2"
+    },
+    "source_sha256": {
+      "generate_revision_dataset.py": "76c870aefe86ba6b1350b4f088d7cb76fe258a7cf2de1a49f29c839e7c6a9b48",
+      "mt_revision_scenes.py": "29dea54ea22b05d563311128dfc2f31ed91ae7dde57d1ce6577044f0edfa22d8",
+      "mt_revision_native.py": "df5a0a4c3dea52faa5dd9fc460eb1559376d3592c8b19ab24642059036d3eb9f",
+      "timelapse_core_v3.py": "88078c1dca0d0517cad4edb781b2e03ee839211ef216743a4b9b64d06a110272",
+      "replay_revision_sample.py": "e00b852904c126656d5330c72ebb6cef654a9f5479adb2d67d0ab04d22350cb5",
+      "generate_revision_fast.py": "e04c997b3a03e74f0131b0a49d217f488101e06b73c94b5f29b7d8b1e481e46a",
+      "mt_revision_fast.py": "2a0df54bd839bd6c93b5414b3899770d714522a3578d27ab8809a4a82683487a"
+    },
+    "ood_definition": "faulted wavy layers, 4-5 levels, lateral contrast, combined acquisition errors at increased noise",
+    "frequency_status": "provisional broad band; assess pilot response contrast before freezing production",
+    "qc_policy": "reject corrupt/numerically invalid jobs; retain finite completed inversions regardless of truth similarity or RMS",
+    "engine": "staged_revision_v1",
+    "fast_options": {
+      "stages": [
+        20,
+        40,
+        80
+      ],
+      "plateau_window": 4,
+      "plateau_relative_gain": 0.001,
+      "plateau_patience": 2,
+      "target_margin": 0.001,
+      "worker_inner_threads": 1,
+      "continuation": "same epoch; retain native optimizer state"
+    },
+    "entrypoint": "generate_revision_fast.py"
+  },
+  "signature": "1e2518eca6ed71c248e37492221235cd422d8d868035dfb31ca4df42b9bb1d45",
+  "manifest_sha256": "c9cdca54c4aa74ee2af94293fc0b50193487a3271ba770a9a5019dc15e116374"
+}

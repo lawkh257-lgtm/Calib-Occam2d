@@ -1,0 +1,14 @@
+Manuscript Item,Source Within Archive,Use,Boundary
+Dataset and split table,01_DATASET/mixed/manifest.json;01_DATASET/mixed/audit.json,1466 canonical pairs and frozen group split,Do not combine source trial pools again or count duplicates
+Generation and acquisition settings,06_GENERATION_QC;01_DATASET/mixed/protocols.json,Separate legacy and new generation/noise protocols,Differences cannot be attributed to geology complexity alone
+Main neural baseline test table,05_TEST_RESULTS/historical_main_test_three_seeds/summary.csv,Original methods and antisymmetric baselines over 3 seeds,Old candidate_frozen means v6 and is not current v16
+Current main model validation table,00_INDEX/current_v16_validation_mean_sd.csv,Fixed location18 plus leakage24 across seeds42 123 2024,Development validation only and not final test evidence
+Current main model seed42 test,05_TEST_RESULTS/current_v16_s42_retest/summary.csv,Current v16 compared on old211 ID and12 OOD,Only seed42 and retrospective tests
+Shared calibration mechanism,04_ABLATIONS/sharing_mechanism;04_ABLATIONS/sharing_validation_three_seeds,Shared versus unshared calibration and projection controls,Do not attribute all final v16 gains to shared calibration alone
+Location supervision ablation,04_ABLATIONS/location_supervision_matched24,Matched no-supervision and supervision arms,Fixed24 comparison differs from final location18 plus leakage24 recipe
+Leakage suppression tradeoff,00_INDEX/current_v16_validation_per_seed.csv;02_CURRENT_MODEL,Compare location18 against fixed leakage24 separately for each seed,Report recall loss and failed self-imposed gates without changing them
+Physical inversion baseline,07_PHYSICS_COMPLETED_SNAPSHOT,Native temporal-spatial joint inversion versus direct difference and network,Use SNAPSHOT_STATUS and only matched completed cases until full completion
+Observation-domain replay,07_PHYSICS_COMPLETED_SNAPSHOT/replay,Observed weighted RMS under explicit baseline-anchor convention,Pending if no completed replay receipt and not a unique absolute-model prediction
+Training curve figure,03_BASELINES/main_nine_methods_three_seeds;02_CURRENT_MODEL,Read history.csv or history.json and preserve stages,Do not splice different losses or normalization into one comparable curve
+Qualitative change maps,01_DATASET/mixed/numpy_samples;05_TEST_RESULTS;07_PHYSICS_COMPLETED_SNAPSHOT,Truth direct difference neural and physical predictions with shared coordinates and color scale,Declare case-selection rule and retain unsuccessful examples
+Exploratory mechanisms and failures,08_EXPLORATORY_COMPLETED,Discussion and supplementary negative results,Not proof that current architecture is universally better or that all related approaches fail

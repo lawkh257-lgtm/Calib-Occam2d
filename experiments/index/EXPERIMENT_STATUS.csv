@@ -1,0 +1,10 @@
+﻿experiment,status,scope,folder
+mixed_dataset,complete,"1466 pairs;1018 train,225 val,211 old ID,12 old OOD",01_DATASET
+main_baselines,complete,9 methods x3 seeds; best weights and original training metadata,03_BASELINES
+current_v16_training,complete,seed42/123/2024; location18+leakage24 fixed recipe,02_CURRENT_MODEL
+current_v16_validation,complete,225 reused development cases; three-seed mean/SD,00_INDEX/current_v16_validation_mean_sd.csv
+historical_baseline_tests,complete_retrospective_now,211 ID+12 OOD;3 seeds;old candidate_frozen is v6 not v16,05_TEST_RESULTS/historical_main_test_three_seeds
+current_v16_tests,seed42_only,211 ID+12 OOD; seed123/2024 test evaluation not yet archived,05_TEST_RESULTS/current_v16_s42_retest
+physical_joint,partial_snapshot,"{'test_id': 57, 'test_ood': 12}",07_PHYSICS_COMPLETED_SNAPSHOT
+frozen_forward_replay,pending_or_partial,0 completed jobs,07_PHYSICS_COMPLETED_SNAPSHOT
+fresh_confirmation,not_available,Old test results influenced later development; no new untouched confirmation claimed,

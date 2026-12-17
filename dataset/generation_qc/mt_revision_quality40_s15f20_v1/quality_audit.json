@@ -1,0 +1,79 @@
+{
+  "status": "complete",
+  "planned_pairs": 40,
+  "inverted_pairs": 40,
+  "both_epochs_rms_pass_pairs": 39,
+  "observed_pair_success_rate": 0.975,
+  "rms_target": 1.05,
+  "difficulty_counts": {
+    "zero": 8,
+    "medium": 11,
+    "hard": 7,
+    "clear": 14
+  },
+  "difficulty_by_background": {
+    "zero / uniform": 1,
+    "medium / layered": 3,
+    "medium / tilted": 2,
+    "hard / wavy": 1,
+    "medium / lateral": 1,
+    "hard / uniform": 2,
+    "clear / wavy": 3,
+    "hard / lateral": 1,
+    "clear / uniform": 2,
+    "zero / layered": 2,
+    "hard / tilted": 2,
+    "clear / lateral": 2,
+    "medium / uniform": 2,
+    "clear / layered": 3,
+    "clear / tilted": 3,
+    "medium / wavy": 2,
+    "zero / lateral": 4,
+    "zero / wavy": 1,
+    "hard / faulted": 1,
+    "medium / faulted": 1,
+    "clear / faulted": 1
+  },
+  "difficulty_by_amplitude": {
+    "zero / zero": 8,
+    "medium / weak": 3,
+    "hard / weak": 4,
+    "medium / strong": 5,
+    "clear / strong": 10,
+    "hard / moderate": 3,
+    "clear / moderate": 4,
+    "medium / moderate": 3
+  },
+  "difficulty_by_depth": {
+    "zero / shallow": 2,
+    "medium / shallow": 3,
+    "hard / deep": 4,
+    "medium / deep": 3,
+    "medium / intermediate": 5,
+    "clear / intermediate": 3,
+    "clear / shallow": 11,
+    "hard / intermediate": 3,
+    "zero / deep": 4,
+    "zero / intermediate": 2
+  },
+  "ood_axes": {
+    "structure": 2,
+    "acquisition": 2,
+    "both": 1
+  },
+  "candidate_count": 110,
+  "response_admission_rate": 0.36363636363636365,
+  "candidate_rejection_reasons": {
+    "accepted": 40,
+    "response_tier_mismatch": 59,
+    "spatial_or_amplitude_guard": 11
+  },
+  "errors": [],
+  "limitations": [
+    "Response tier is a known-direction detectability proxy, not spatial resolution or a learned success guarantee.",
+    "Same-monitor-geometry screening does not certify robustness to actual station mismatch.",
+    "Response-selected candidate priors differ from unconditional geology sampling; all proposals/rejections retained.",
+    "Quota proportions are benchmark design choices, not estimated field frequencies.",
+    "Synthetic source/receiver physics share the same native forward code; model-discrepancy validation remains separate."
+  ]
+}

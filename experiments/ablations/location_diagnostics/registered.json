@@ -1,0 +1,52 @@
+{
+  "checkpoints": [
+    {
+      "arm": "no_location_supervision",
+      "kind": "last.pt",
+      "path": "D:\\Occam\\runs_revision_v14\\location_attention_v1\\no_location_supervision\\checkpoint_versions\\last_epoch24_71b53725f16245a98001ed6a15e1a7c6.pt",
+      "sha256": "c81385fdbc189cbe127d5dc515bc037430ed539552ceddb03e84a5b75ff8e7f0",
+      "epoch": 24
+    },
+    {
+      "arm": "no_location_supervision",
+      "kind": "candidate.pt",
+      "path": "D:\\Occam\\runs_revision_v14\\location_attention_v1\\no_location_supervision\\checkpoint_versions\\candidate_epoch22_713e0353dd804063a65361ddd038fe83.pt",
+      "sha256": "e3bf3f26fdfedda30d510efffd950e525ced9e5940dd8b00ece9b0b90319674c",
+      "epoch": 22
+    },
+    {
+      "arm": "supervised_location",
+      "kind": "last.pt",
+      "path": "D:\\Occam\\runs_revision_v14\\location_attention_v1\\supervised_location\\checkpoint_versions\\last_epoch24_ffc8fb2b19db4b108b2b2c873ae21bf6.pt",
+      "sha256": "92e43b29f55dddd0f419670f5ff43d627cc2394e6a7186bf3904e21d77180ce4",
+      "epoch": 24
+    },
+    {
+      "arm": "supervised_location",
+      "kind": "candidate.pt",
+      "path": "D:\\Occam\\runs_revision_v14\\location_attention_v1\\supervised_location\\checkpoint_versions\\candidate_epoch18_65dcba1052e54ab6b7867e5a6d8ceccc.pt",
+      "sha256": "39f0dc6077fe4c458266ef23b2be12e35125f272b319f3641d913dc00b2a3cca",
+      "epoch": 18
+    }
+  ],
+  "variants": [
+    "normal",
+    "uniform",
+    "shuffle_20261128",
+    "shuffle_20261129",
+    "shuffle_20261130"
+  ],
+  "primary": "fixed epoch24 last.pt; candidates secondary only",
+  "manifest_sha256": "a09da6cc5e23756f0001184e9bdbafb30a76af1c835dccd914a8027965d08f8b",
+  "registration_sha256": "fd8e63f1ff2d9004ac14d280f3c0369e9eb4128524bb4b7e98559c85b975db41",
+  "cache_sha256": "d7d3b73878453686153a0469db583435f3da5a2eabfc1048a63e8e423178de4c",
+  "script_sha256": "a5469694d00cf788170a38bbd989a889519f02ce464792e407da402f2098c51e",
+  "device": "cuda",
+  "batch_size": 16,
+  "split": "val only",
+  "test_payloads_loaded": false,
+  "training": false,
+  "uniform": "preserve per-case mean predicted probability; replace only location logits",
+  "shuffle": "three predeclared group-hash permutations, independent of labels and batch boundaries",
+  "limitation": "Intervenes direct spatial gate only; auxiliary supervision already learned in other features remains. Reused development validation is not independent confirmation."
+}

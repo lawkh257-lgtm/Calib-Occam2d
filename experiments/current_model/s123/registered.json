@@ -1,0 +1,37 @@
+{
+  "version": "frozen_leakage_seed_replication_v1",
+  "seed": 123,
+  "parent": "D:\\Occam\\runs_revision_v2\\mixed_huber_mse_v3\\calib_huber_s123\\checkpoint_versions\\best_epoch65_915f80876af24a7585baf21cfdcc2d37.pt",
+  "parent_sha256": "32e29ab422aac2577df1b09bd302c6df1730cefdeb5b97598773e30565aa9141",
+  "parent_epoch": 65,
+  "manifest_sha256": "a09da6cc5e23756f0001184e9bdbafb30a76af1c835dccd914a8027965d08f8b",
+  "adapter": {
+    "width": 24,
+    "physical_scale": 0.03
+  },
+  "source_freeze": "D:\\Occam\\review_freeze\\frozen_leakage_s42_fixed24_20261129_v1",
+  "source_checksums_sha256": "a726c4a31508653bdf6b5e08608774996c2b3e3849e682955bd6273d05d4b7e6",
+  "entry_sha256": "d43d9e144ba29c0d29360266fef98e489901ae537256a4e06a64039d0bac890f",
+  "launcher_sha256": "957a31249c338bd93a2df0b9fea6914e58d1564cbefb0450beb6965b0b9a3f7b",
+  "location": {
+    "epochs": 18,
+    "lr": 0.0003,
+    "position_weight": 0.2
+  },
+  "leakage": {
+    "epochs": 24,
+    "lr": 0.0001,
+    "frozen_location": true
+  },
+  "batch_size": 16,
+  "weight_decay": 1e-05,
+  "gradient_clip": 1.0,
+  "selection": "fixed location18 then fixed leakage24; no best-epoch or gate-based replacement",
+  "sampler": "same frozen stratified sampler; location seed+epoch*1009, leakage seed+(18+epoch)*1009",
+  "losses": "exact archived v14 location objective and v16 anchored leakage objective",
+  "test_payloads_loaded": false,
+  "limitations": [
+    "Recipe selected during seed42 development; these are seed replications, not untouched confirmation.",
+    "Reuses each seed's trained original Calib; original models are not retrained."
+  ]
+}

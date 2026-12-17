@@ -1,0 +1,33 @@
+{
+  "name": "calib_change_fieldshape_refine_v2",
+  "architecture": "calib_change",
+  "class": "CalibratedAntisymmetricChangeNet",
+  "base": 32,
+  "in_ch": 2,
+  "internal_hw": [
+    64,
+    128
+  ],
+  "gate_mode": "off",
+  "use_cross_attn": false,
+  "use_change_exchange": false,
+  "input_keys": [
+    "t1_inversion_log10rho",
+    "t2_inversion_log10rho"
+  ],
+  "target_key": "delta_model_log10rho",
+  "normalize": false,
+  "denoise_method": "gaussian",
+  "denoise_sigma": 0.5,
+  "w_identity": 0.0,
+  "w_swap": 0.0,
+  "w_strong": 2.5,
+  "w_ssim": 0.15,
+  "huber_beta": 0.05,
+  "formula": "delta = (m2 - m1) + 0.5 * (R(t1,t2) - R(t2,t1))",
+  "n_parameters": 12118945,
+  "source_ckpt": "runs_experiments/calib_change_fieldshape_refine_v2/timelapse_unet_best.pt",
+  "source_sha256": "84561df735f4e15430dcb08ba1d89500f7db091af61ce0b753cf8807e52f385c",
+  "pack_sha256": "9a95d87847640224fbc48efad510f7b605fe9f44b547080a19bebf3707bbf4f4",
+  "note": "optimizer_state_dict removed; model_state_dict unchanged."
+}
