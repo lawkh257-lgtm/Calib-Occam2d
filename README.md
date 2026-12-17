@@ -1,7 +1,6 @@
 # Calib-Occam2d
 
-Calib 最终模型的核心代码、已整合数据集和实验记录。仓库里只有 `CalibratedAntisymmetricChangeNet`。U-Net、Siamese、TIMC、FAC-TIMC、Product、Leak 以及其他探索分支的网络代码没有放进来。
-
+Calib 最终模型的核心代码、已整合数据集和实验记录。
 ## 目录
 
 - `code/`：推理、训练、评估和最终权重 `weights/calib_change_fieldshape_refine_v2.pt`。演示样本在 `code/data/demo/`。
